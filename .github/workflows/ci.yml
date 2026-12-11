@@ -10,7 +10,9 @@ on:
 jobs:
   python:
     name: Python tests
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, which setup-python has no 3.9
+    # build for. Unpin when 3.9 support is dropped.
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python-version: ["3.9", "3.10", "3.11", "3.12"]
