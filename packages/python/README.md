@@ -38,7 +38,7 @@ For LangGraph Platform OIDC auth:
 pip install langchain-nuggets[langgraph]
 ```
 
-> **Use Python 3.11 or newer.** On Python 3.9 and 3.10 the LangChain stack (`langsmith`, and `langgraph-sdk` with the `langgraph`/`agent` extras) still depends on `orjson`, which has unpatched memory-safety flaws (CVE-2026-111182, CVE-2026-111186, CVE-2026-111189, CVE-2026-120506). From Python 3.11 this package requires releases of both that no longer use `orjson`, so a fresh install doesn't include it. Upgrading an existing environment does **not** remove an `orjson` that is already installed. Rebuild the environment, or check that nothing else needs it (`pip show orjson` lists an empty `Required-by:`) and then `pip uninstall orjson`.
+> **Requires Python 3.11 or newer.** This package requires `langsmith` and `langgraph-sdk` releases that no longer depend on `orjson`, which has unpatched memory-safety flaws (CVE-2026-111182, CVE-2026-111186, CVE-2026-111189, CVE-2026-120506), so a fresh install doesn't include it. Upgrading an existing environment does **not** remove an `orjson` that is already installed. Rebuild the environment, or check that nothing else needs it (`pip show orjson` lists an empty `Required-by:`) and then `pip uninstall orjson`.
 
 ## Authority Middleware
 

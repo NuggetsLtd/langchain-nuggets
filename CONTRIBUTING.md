@@ -15,7 +15,7 @@ pytest
 ruff check .
 ```
 
-(The `agent` extra pulls `langchain>=1.0` for the `create_agent` adapter and requires Python ≥3.10; on 3.9 install `.[dev,langgraph]` and those tests skip.)
+Python 3.11 or newer is required.
 
 ## End-to-end smoke test against a live backend
 

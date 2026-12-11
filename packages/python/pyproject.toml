@@ -8,14 +8,12 @@ version = "1.4.0"
 description = "Nuggets authority middleware for LangChain / LangGraph"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 keywords = ["langchain", "langgraph", "nuggets", "authority", "middleware", "trust", "ai", "agents"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Topic :: Security",
@@ -30,24 +28,20 @@ dependencies = [
     # Not imported by this package: a floor on langchain-core's transitive
     # langsmith. langsmith <=0.16.10 depends on orjson, which has unpatched
     # memory-safety flaws (PYSEC-2026-4403..4406); 0.16.11 swapped it for
-    # meteorjson. langsmith 0.16.11 needs Python >=3.11, so 3.9/3.10 installs
-    # still resolve an orjson-backed langsmith -- see the README.
-    "langsmith>=0.16.11; python_version >= '3.11'",
+    # meteorjson.
+    "langsmith>=0.16.11",
 ]
 
 [project.optional-dependencies]
 langgraph = [
-    "langgraph-sdk>=0.1.0",
     # langgraph-sdk <=0.4.15 depends on orjson directly (see the langsmith
-    # floor above); 0.4.16 dropped it and, like it, needs Python >=3.11.
-    "langgraph-sdk>=0.4.16; python_version >= '3.11'",
+    # floor above); 0.4.16 dropped it.
+    "langgraph-sdk>=0.4.16",
 ]
 agent = [
-    # langchain 1.x requires Python >=3.10; marker keeps the extra resolvable
-    # (a no-op) on 3.9 so `pip install langchain-nuggets[agent]` never errors.
-    "langchain>=1.0; python_version >= '3.10'",
+    "langchain>=1.0",
     # langchain -> langgraph -> langgraph-sdk: same orjson floor as [langgraph].
-    "langgraph-sdk>=0.4.16; python_version >= '3.11'",
+    "langgraph-sdk>=0.4.16",
 ]
 dev = [
     "pytest>=8.0.0",
@@ -55,8 +49,7 @@ dev = [
     "respx>=0.22.0",
     "ruff>=0.8.0",
     "mypy>=1.13.0",
-    "langgraph-sdk>=0.1.0",
-    "langgraph-sdk>=0.4.16; python_version >= '3.11'",
+    "langgraph-sdk>=0.4.16",
     "PyJWT[crypto]>=2.8.0",
 ]
 
@@ -73,7 +66,7 @@ asyncio_mode = "auto"
 testpaths = ["tests"]
 
 [tool.ruff]
-target-version = "py39"
+target-version = "py311"
 line-length = 100
 
 [tool.ruff.lint]
@@ -81,5 +74,5 @@ select = ["E", "F", "I", "W"]
 ignore = ["E501"]
 
 [tool.mypy]
-python_version = "3.9"
+python_version = "3.11"
 strict = true
