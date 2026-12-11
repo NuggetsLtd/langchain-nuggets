@@ -10,12 +10,10 @@ on:
 jobs:
   python:
     name: Python tests
-    # Pinned: ubuntu-latest moved to 26.04, which setup-python has no 3.9
-    # build for. Unpin when 3.9 support is dropped.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12"]
+        python-version: ["3.11", "3.12"]
     defaults:
       run:
         working-directory: packages/python
@@ -27,14 +25,7 @@ jobs:
           cache: pip
           cache-dependency-path: packages/python/pyproject.toml
       - name: Install
-        # The [agent] extra pulls langchain>=1.0, which requires Python >=3.10.
-        # On 3.9 the AgentMiddleware adapter tests skip via pytest.importorskip.
-        run: |
-          if [ "${{ matrix.python-version }}" = "3.9" ]; then
-            pip install -e ".[dev,langgraph]"
-          else
-            pip install -e ".[dev,langgraph,agent]"
-          fi
+        run: pip install -e ".[dev,langgraph,agent]"
       - name: Lint
         run: ruff check .
       - name: Tests
@@ -73,7 +64,7 @@ jobs:
 
   orjson-floors:
     name: orjson security floors
-    # 3.11 is the lowest version the floors apply to (the marker boundary).
+    # 3.11 is the lowest supported Python.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
