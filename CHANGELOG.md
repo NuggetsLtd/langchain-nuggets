@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Security
+
+- **Python: keep the unpatched `orjson` out of the dependency tree on Python ≥3.11.** `langchain-core` depends on `langsmith`, and `langsmith` ≤0.16.10 depends on `orjson`, which has unpatched heap-overflow, use-after-free and key-substitution flaws (CVE-2026-111182, CVE-2026-111186, CVE-2026-111189, CVE-2026-120506; disclosed 2026-12-10, no fixed release). `langsmith` 0.16.11 replaced `orjson` with `meteorjson`, and `langgraph-sdk` 0.4.16 (pulled by the `langgraph` and `agent` extras) dropped its direct `orjson` dependency. On Python ≥3.11 the package now requires `langsmith>=0.16.11`, and `langgraph-sdk>=0.4.16` in those extras, so a fresh install or an upgrade can't keep an older, `orjson`-backed version. Both fixed releases need Python ≥3.11, so **Python 3.9 and 3.10 installs still pull in `orjson`**; upgrade to Python 3.11+ to remove it. The JS SDK is unaffected.
+
 ## [1.4.0]
 
 ### Added
