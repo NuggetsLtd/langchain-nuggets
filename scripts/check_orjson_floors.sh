@@ -47,9 +47,11 @@ must_not_install_orjson() { # <spec>
 must_conflict "." "langsmith==0.16.10"
 must_conflict ".[langgraph]" "langgraph-sdk==0.4.15"
 must_conflict ".[agent]" "langgraph-sdk==0.4.15"
+must_conflict ".[dev]" "langgraph-sdk==0.4.15"
 
 must_not_install_orjson "."
 must_not_install_orjson ".[langgraph]"
 must_not_install_orjson ".[agent]"
+must_not_install_orjson ".[dev]"
 
 exit "$fail"
