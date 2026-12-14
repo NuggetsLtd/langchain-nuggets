@@ -10,12 +10,10 @@ on:
 jobs:
   python:
     name: Python tests
-    # Pinned: ubuntu-latest moved to 26.04, which setup-python has no 3.9
-    # build for. Unpin when 3.9 support is dropped.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12"]
+        python-version: ["3.11", "3.12"]
     defaults:
       run:
         working-directory: packages/python
@@ -27,18 +25,48 @@ jobs:
           cache: pip
           cache-dependency-path: packages/python/pyproject.toml
       - name: Install
-        # The [agent] extra pulls langchain>=1.0, which requires Python >=3.10.
-        # On 3.9 the AgentMiddleware adapter tests skip via pytest.importorskip.
-        run: |
-          if [ "${{ matrix.python-version }}" = "3.9" ]; then
-            pip install -e ".[dev,langgraph]"
-          else
-            pip install -e ".[dev,langgraph,agent]"
-          fi
+        run: pip install -e ".[dev,langgraph,agent]"
       - name: Lint
         run: ruff check .
       - name: Tests
         run: pytest
+      - name: Build wheel for unsupported-Python checks
+        if: matrix.python-version == '3.11'
+        run: pip wheel --no-deps --wheel-dir dist .
+      - name: Upload wheel for unsupported-Python checks
+        if: matrix.python-version == '3.11'
+        uses: actions/upload-artifact@v7
+        with:
+          name: python-compatibility-wheel
+          path: packages/python/dist/*.whl
+
+  unsupported-python:
+    # Preserve the required check names while verifying that older interpreters
+    # reject this release instead of installing an orjson-backed dependency tree.
+    name: Python tests (${{ matrix.python-version }})
+    needs: python
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10"]
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: python-compatibility-wheel
+          path: dist
+      - name: Verify unsupported interpreter is rejected
+        shell: bash
+        run: |
+          if python -m pip install --dry-run --no-deps dist/*.whl > install.log 2>&1; then
+            cat install.log
+            echo "ERROR: this release accepted unsupported Python"
+            exit 1
+          fi
+          cat install.log
+          grep -q 'requires a different Python' install.log
 
   js:
     name: JS tests
@@ -73,7 +101,7 @@ jobs:
 
   orjson-floors:
     name: orjson security floors
-    # 3.11 is the lowest version the floors apply to (the marker boundary).
+    # 3.11 is the lowest supported Python.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7

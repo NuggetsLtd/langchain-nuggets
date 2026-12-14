@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Regression check for the orjson security floors in packages/python/pyproject.toml.
 #
-# On Python >=3.11 the package must never resolve an orjson-backed langsmith
+# The package requires Python >=3.11 and must never resolve an orjson-backed langsmith
 # (<=0.16.10) or langgraph-sdk (<=0.4.15). Each extra is checked on its own so
 # one extra's floor can't mask another's removal:
 #   - forcing an old version must make resolution FAIL with a conflict, and
@@ -12,7 +12,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../packages/python"
 PY=${PYTHON:-python}
-"$PY" -c 'import sys; assert sys.version_info >= (3, 11), "floors only apply on Python >=3.11"'
+"$PY" -c 'import sys; assert sys.version_info >= (3, 11), "package requires Python >=3.11"'
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT

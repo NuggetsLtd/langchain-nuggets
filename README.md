@@ -58,6 +58,8 @@ Two SDKs at feature parity, each with its own quickstart, configuration, and exa
 pip install langchain-nuggets
 ```
 
+Requires Python 3.11+ from version 1.5.0. Older Python versions can still install older, vulnerable releases; see the [migration guidance](./packages/python/README.md#installation).
+
 LangChain / LangGraph `ToolNode` and `create_agent`. Full usage → **[Python package README](./packages/python/README.md)**.
 
 ### TypeScript — [`@nuggetslife/langchain-nuggets`](./packages/js)

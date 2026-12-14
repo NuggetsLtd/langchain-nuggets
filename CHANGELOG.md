@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [Python 1.5.0] - 2026-12-14
+
+### Removed
+
+- **Python 3.9 and 3.10 support.** The package now requires Python ≥3.11 (`requires-python = ">=3.11"`). Both versions are past upstream end-of-life, and the `langsmith` and `langgraph-sdk` releases that drop the unpatched `orjson` need 3.11, so on 3.9/3.10 the package could only install with `orjson`. pip on 3.9/3.10 keeps resolving the last release that supported them. The `orjson` floors no longer need Python markers.
+
 ## [Python 1.4.1] - 2026-12-11
 
 ### Security
